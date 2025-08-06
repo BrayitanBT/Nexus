@@ -1,3 +1,38 @@
+// Eliminar factura
+export const eliminarFactura = async (facturaId) => {
+  try {
+    const response = await fetch(`http://localhost:5000/api/facturas/${facturaId}`, {
+      method: 'DELETE',
+    });
+    const data = await response.json();
+    if (response.ok) {
+      return { exito: true, mensaje: data.message };
+    } else {
+      return { exito: false, mensaje: data.message || 'Error al eliminar factura' };
+    }
+  } catch (error) {
+    return { exito: false, mensaje: 'Error de conexión' };
+  }
+};
+
+// Editar factura
+export const editarFactura = async (facturaId, datos) => {
+  try {
+    const response = await fetch(`http://localhost:5000/api/facturas/editar/${facturaId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos),
+    });
+    const data = await response.json();
+    if (response.ok) {
+      return { exito: true, mensaje: data.message };
+    } else {
+      return { exito: false, mensaje: data.message || 'Error al editar factura' };
+    }
+  } catch (error) {
+    return { exito: false, mensaje: 'Error de conexión' };
+  }
+};
 // Servicio para manejo de facturas - Nexus Games
 const BACKEND_URL = 'http://localhost:5000/api';
 

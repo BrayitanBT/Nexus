@@ -3,6 +3,10 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const mysql = require('mysql2');
 
+const app = express();
+
+// ...existing code...
+
 // ===== CONFIGURACIÓN DE LA BASE DE DATOS =====
 const connection = mysql.createConnection({
   host: 'localhost',
@@ -16,7 +20,7 @@ connection.connect((err) => {
   console.log('Base de datos conectada correctamente.');
 });
 
-const app = express();
+
 const PORT = 5000;
 
 // Configuración simple de CORS para desarrollo
@@ -26,6 +30,10 @@ app.use(cors({
 }));
 
 app.use(bodyParser.json());
+
+// Importar y usar el router de facturas-admin.js
+const facturasAdminRouter = require('./facturas-admin');
+app.use(facturasAdminRouter);
 
 // ===== ENTIDAD: VIDEOJUEGOS =====
 
